@@ -11,10 +11,10 @@
 import std;
 import base64;
 import xml from "..";
-import entropy from "SorinS/entropygoose@v0.8.0";
-import bignum from "SorinS/bigmongoose@v0.8.0";
-import asn1 from "SorinS/asn1goose@v0.8.0";
-import x509 from "SorinS/x509goose@v0.8.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
 import xml.c14n;
 import xml.dsig;
 import x509.keys;
