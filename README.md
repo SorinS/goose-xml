@@ -64,11 +64,11 @@ An error says what and where: `Error { code, offset, line, column, message }`.
 ## Using it
 
 ```goose
-import xml from "SorinS/xmlgoose@v0.9.1";
-import entropy from "SorinS/entropygoose@v0.9.1";   // xml needs it; the root declares it
-import bignum from "SorinS/bigmongoose@v0.9.1";
-import asn1 from "SorinS/asn1goose@v0.9.1";
-import x509 from "SorinS/x509goose@v0.9.1";
+import xml from "SorinS/xmlgoose@v0.9.4";
+import entropy from "SorinS/entropygoose@v0.9.4";   // xml needs it; the root declares it
+import bignum from "SorinS/bigmongoose@v0.9.4";
+import asn1 from "SorinS/asn1goose@v0.9.4";
+import x509 from "SorinS/x509goose@v0.9.4";
 import xml.dsig;
 import xml.enc;
 import x509.keys;
