@@ -9,7 +9,7 @@ import std;
 import os;
 import base64;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.6";
+import crypto from "SorinS/goose-crypto@v0.9.8";
 import xml.c14n;
 import xml.dsig;
 import xml.enc;

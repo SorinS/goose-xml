@@ -10,7 +10,7 @@
 import std;
 import os;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.6";
+import crypto from "SorinS/goose-crypto@v0.9.8";
 import xml.c14n;
 
 let SAMPLE = "<n2:pdu xmlns:n1=\"http://example.com\" xmlns:n2=\"http://foo.example\" xml:lang=\"fr\" xml:space=\"retain\" xml:id=\"pdu\">\n  <n1:elem2 xmlns:n1=\"http://example.net\" xml:lang=\"en\" ID=\"elem2\">\n    <n3:stuff xmlns:n3=\"ftp://example.org\"/>\n  </n1:elem2>\n</n2:pdu>";
