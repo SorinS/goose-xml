@@ -25,8 +25,7 @@ namespace xml;
 import std;
 import dictionary;
 import base64;
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import x509 from "SorinS/x509goose@v0.9.5";
+import crypto from "SorinS/goose-crypto@v0.9.6";
 
 // --- the document ---------------------------------------------------------------
 
