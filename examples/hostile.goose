@@ -9,7 +9,7 @@
 
 import std;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 
 fn try_parse(what: const u8[:], text: const u8[:], want: i64) -> bool {
     var d = xml::Doc { .. };

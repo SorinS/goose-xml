@@ -64,8 +64,8 @@ An error says what and where: `Error { code, offset, line, column, message }`.
 ## Using it
 
 ```goose
-import xml from "SorinS/goose-xml@v0.9.9";
-import crypto from "SorinS/goose-crypto@v0.9.9";   // xml needs it; the root declares it
+import xml from "SorinS/goose-xml@v1.0.0";
+import crypto from "SorinS/goose-crypto@v1.0.0";   // xml needs it; the root declares it
 import xml.dsig;
 import xml.enc;
 import crypto.x509;

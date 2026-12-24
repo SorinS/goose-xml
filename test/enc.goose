@@ -9,7 +9,7 @@ import std;
 import os;
 import base64;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.c14n;
 import xml.dsig;
 import xml.enc;
@@ -46,7 +46,8 @@ let SAML_A = "urn:oasis:names:tc:SAML:2.0:assertion";
 let RESPONSE = "<samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\" xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\" ID=\"_resp1\"><saml:Issuer>https://idp.example.com</saml:Issuer><saml:Assertion ID=\"_assert1\"><saml:Issuer>https://idp.example.com</saml:Issuer><saml:Subject><saml:NameID>alice@example.com</saml:NameID></saml:Subject></saml:Assertion></samlp:Response>";
 
 fn key_of(text: const u8[:]) -> x509::PrivateKey {
-    let k, ok = x509::parse_private_key_pem(text);
+    let k, ok_e = x509::parse_private_key_pem(text);
+    let ok = ok_e == x509::OK;
     assert(ok);
     return k;
 }

@@ -11,7 +11,7 @@
 import std;
 import base64;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.c14n;
 import xml.dsig;
 import crypto.x509;
@@ -52,7 +52,8 @@ let SAML_A = "urn:oasis:names:tc:SAML:2.0:assertion";
 let RESPONSE = "<samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\" xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\" ID=\"_resp1\">\n  <saml:Issuer>https://idp.example.com</saml:Issuer>\n  <saml:Assertion ID=\"_assert1\" xml:lang=\"en\">\n    <saml:Issuer>https://idp.example.com</saml:Issuer>\n    <saml:Subject><saml:NameID>alice@example.com</saml:NameID></saml:Subject>\n    <!-- comment -->\n    <saml:AttributeStatement xmlns:x=\"urn:x\"><saml:Attribute Name=\"role\" x:n=\"a&#9;b\"><saml:AttributeValue>admin &amp; more</saml:AttributeValue></saml:Attribute></saml:AttributeStatement>\n  </saml:Assertion>\n  <saml:Assertion ID=\"_assert2\"><saml:Subject><saml:NameID>bob@example.com</saml:NameID></saml:Subject></saml:Assertion>\n</samlp:Response>";
 
 fn key_of(text: const u8[:]) -> x509::PrivateKey {
-    let k, ok = x509::parse_private_key_pem(text);
+    let k, ok_e = x509::parse_private_key_pem(text);
+    let ok = ok_e == x509::OK;
     assert(ok);
     return k;
 }

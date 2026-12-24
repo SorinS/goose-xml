@@ -9,7 +9,7 @@
 
 import std;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.dsig;
 import xml.enc;
 import crypto.x509;
@@ -22,7 +22,7 @@ let RESPONSE = "<samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protoc
 
 fn self_signed(key: const x509::PrivateKey&, name: const u8[:]) -> x509::Cert {
     var t, okt = x509::template(name, 1767225600, 1798761600);
-    let der, e = x509::create_certificate(t, x509::marshal_public_key(key), "", key);
+    let der, e = x509::create_certificate(t, x509::marshal_public_key(key), key);
     let c, pe = x509::parse(der);
     assert(okt && e == x509::OK && pe == x509::OK);
     return c;

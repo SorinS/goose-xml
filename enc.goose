@@ -206,7 +206,7 @@ fn oaep_encrypt(key: const bignum::RsaPublicKey&, msg: const u8[:], label: const
     assert(::random_bytes(sd));
     bignum::mgf1(mgf, db, sd);
     bignum::mgf1(mgf, sd, db);
-    let c, ok = bignum::rsa_public_op_ct(key, em);
+    let c, ok = bignum::rsa_public_op(key, em);
     return c, ok;
 }
 
@@ -611,7 +611,7 @@ fn encrypted_key(d: Doc&, parent: i64, cek: const u8[:], cert: const x509::Cert&
     let kb, okb = x509::key_bytes(cert.der, cert.key);
     if !okb { return ERR_ENC_KEY; }
     let curve = x509::curve_of_key(cert.key_type);
-    let esk, epk = bignum::ec_keypair(curve);
+    let esk, epk = bignum::ec_keygen(curve);
     let z, okz = bignum::ecdh_shared(curve, esk, kb);
     if !okz { return ERR_ENC_KEY; }
     let kwl = o.kw / 8;

@@ -18,7 +18,7 @@
 import std;
 import os;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.c14n;
 import xml.dsig;
 import xml.enc;
@@ -83,7 +83,8 @@ fn main() {
         guard a.len >= 10 else { die("sign KEY CERT FILE ID SIGALG HASH DIGEST METHOD [BEFORE_LOCAL]"); }
         var kt: u8[>..] = [];
         read_or_die(a[2], kt);
-        let key, okk = x509::parse_private_key_pem(kt);
+        let key, okk_e = x509::parse_private_key_pem(kt);
+        let okk = okk_e == x509::OK;
         if !okk { die("bad key"); }
         var ct: u8[>..] = [];
         read_or_die(a[3], ct);
@@ -163,7 +164,8 @@ fn main() {
         guard a.len >= 4 else { die("decrypt KEY FILE [cbc] [rsa15]"); }
         var kt: u8[>..] = [];
         read_or_die(a[2], kt);
-        let key, okk = x509::parse_private_key_pem(kt);
+        let key, okk_e = x509::parse_private_key_pem(kt);
+        let okk = okk_e == x509::OK;
         if !okk { die("bad key"); }
         var d = xml::Doc { .. };
         parse_or_die(d, a[3]);

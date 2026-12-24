@@ -12,7 +12,7 @@
 
 import std;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.dsig;
 import crypto.x509;
 import crypto.x509.keys;
@@ -25,7 +25,7 @@ fn main() {
     // The identity provider's key and certificate.
     let key = x509::generate_key(x509::KEY_EC_P256);
     var t, okt = x509::template("CN=idp.example.com", 1767225600, 1798761600);
-    let cert_der, ce = x509::create_certificate(t, x509::marshal_public_key(key), "", key);
+    let cert_der, ce = x509::create_certificate(t, x509::marshal_public_key(key), key);
     guard okt && ce == x509::OK else { print("sign_verify: no certificate"); exit(1); }
 
     // The response, built.

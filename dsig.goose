@@ -371,7 +371,7 @@ fn reference_digest(d: const Doc&, n: i64, info: const RefInfo&, sig: i64) -> u8
 fn verify_value(cert: const x509::Cert&, alg: i64, h: i64, msg: const u8[:], sig: const u8[:], o: const VerifyOptions&) -> i64 {
     if alg == x509::SIG_ED25519 {
         if cert.key_type != x509::KEY_ED25519 { return ERR_DSIG_KEY; }
-        return if x509::verify_with(cert, alg, 0, 0, msg, sig) == x509::OK { OK } else { ERR_DSIG_SIGNATURE };
+        return if x509::verify(cert, alg, 0, 0, msg, sig) == x509::OK { OK } else { ERR_DSIG_SIGNATURE };
     }
     let digest = bignum::hash_bits(h, msg);
     if alg == x509::SIG_RSA_PKCS1 || alg == x509::SIG_RSA_PSS {

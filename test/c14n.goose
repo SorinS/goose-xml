@@ -6,7 +6,7 @@
 // resolution examples for the xml:base join.
 import std;
 import xml from "..";
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 import xml.c14n;
 
 var failures = 0;

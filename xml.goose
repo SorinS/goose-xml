@@ -25,7 +25,7 @@ namespace xml;
 import std;
 import dictionary;
 import base64;
-import crypto from "SorinS/goose-crypto@v0.9.9";
+import crypto from "SorinS/goose-crypto@v1.0.0";
 
 // --- the document ---------------------------------------------------------------
 
